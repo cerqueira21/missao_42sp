@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 
-def find_the_redheads():
+def find_the_redheads(family_dict):
+    redheads = filter(lambda name: family_dict[name] == "red", family_dict.keys())
+    return list(redheads)
 
-    familia_dupont = {
+if __name__ == "__main__":
+    family_dupont = {
         "florian":"red",
         "marie": "blond",
         "virginie": "brunette",
@@ -10,11 +13,5 @@ def find_the_redheads():
         "franck": "red"
     }
 
-
-    for name, cor in familia_dupont.items():
-        if cor == "red":
-            similar = list(filter(name,cor == name,cor))
-    print (similar)
-
-find_the_redheads()
+print(find_the_redheads(family_dupont))
 
